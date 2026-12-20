@@ -1,0 +1,239 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Little Date Invitation 💗</title>
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+
+body{
+ min-height:100vh;
+ background:linear-gradient(145deg,#fff0f5,#f9e5f4,#eee7ff);
+ font-family:Georgia,serif;
+ color:#76536b;
+ overflow:hidden;
+}
+
+.screen{
+ min-height:100vh;
+ display:flex;
+ flex-direction:column;
+ justify-content:center;
+ align-items:center;
+ text-align:center;
+ padding:20px;
+ animation:fade .8s;
+}
+
+.hidden{display:none!important}
+
+@keyframes fade{
+ from{opacity:0;transform:translateY(20px)}
+ to{opacity:1;transform:translateY(0)}
+}
+
+.card,.letter{
+ background:#fffafd;
+ border:2px dashed #f2a9c6;
+ border-radius:20px;
+ padding:30px 22px;
+ width:min(350px,94vw);
+ box-shadow:0 10px 35px #dbaacb55;
+}
+
+h2{
+ color:#bd7199;
+ margin:15px 0;
+}
+
+p{
+ line-height:1.8;
+ font-size:15px;
+}
+
+.heart{
+ font-size:45px;
+ color:#fa83ad;
+ animation:beat 1.2s infinite;
+}
+
+@keyframes beat{
+ 50%{transform:scale(1.25)}
+}
+
+button{
+ border:0;
+ padding:13px 28px;
+ border-radius:30px;
+ background:#ec91b5;
+ color:white;
+ font-size:16px;
+ margin:15px 5px 0;
+ cursor:pointer;
+ box-shadow:0 5px 12px #e7a4c455;
+}
+
+.no{background:#aaa4d8}
+
+.kitty-video{
+ width:240px;
+ max-width:85vw;
+ border-radius:18px;
+ margin:15px auto;
+ display:block;
+ filter:drop-shadow(0 8px 12px #dbaacb55);
+ animation:bounce 2s infinite ease-in-out;
+}
+
+@keyframes bounce{
+ 50%{transform:translateY(-10px)}
+}
+
+.letter{
+ animation:letter .8s ease;
+}
+
+@keyframes letter{
+ from{transform:scale(.6);opacity:0}
+ to{transform:scale(1);opacity:1}
+}
+
+.float{
+ position:fixed;
+ bottom:-30px;
+ animation:up 5s linear forwards;
+ pointer-events:none;
+ z-index:10;
+}
+
+@keyframes up{
+ to{transform:translateY(-110vh) rotate(30deg);opacity:0}
+}
+</style>
+</head>
+
+<body>
+
+<!-- FIRST PAGE -->
+<section class="screen" id="intro">
+ <div class="card">
+  <div class="heart">♥</div>
+  <h2>A Little Surprise 💌</h2>
+  <p>Someone has something special for you...</p>
+  <button onclick="show('kittyPage')">Open it 💗</button>
+ </div>
+</section>
+
+<!-- KITTEN PAGE -->
+<section class="screen hidden" id="kittyPage">
+ <video class="kitty-video" autoplay muted loop playsinline>
+  <source src="cute_kitten_clip.mp4" type="video/mp4">
+ </video>
+ <h2>Hiiii Cutie! 🥹</h2>
+ <p>I have a little surprise for you...</p>
+ <button onclick="show('letterPage')">Read my letter 💌</button>
+</section>
+
+<!-- LETTER PAGE -->
+<section class="screen hidden" id="letterPage">
+ <div class="letter">
+  <div class="heart">♥</div>
+  <h2>Dear My Favourite Person 💗</h2>
+  <p>
+   Hey cutie! 💕
+   <br><br>
+   I was thinking about spending
+   some beautiful time together.
+   <br><br>
+   Just you and me, some lovely
+   moments and lots of smiles.
+   <br><br>
+   So I have one little question
+   to ask you...
+  </p>
+  <button onclick="show('questionPage')">Next ✨</button>
+ </div>
+</section>
+
+<!-- QUESTION PAGE -->
+<section class="screen hidden" id="questionPage">
+
+ <video class="kitty-video" autoplay muted loop playsinline>
+  <source src="cute_kitten_clip.mp4" type="video/mp4">
+ </video>
+
+ <div class="card">
+  <div class="heart">♥</div>
+  <h2>Will you go on a date with me? 🥺</h2>
+  <p>It would make me really happy!</p>
+
+  <button onclick="sayYes()">YES! 💗</button>
+  <button class="no" onclick="sayNo()">No 🙈</button>
+
+  <p id="reply"></p>
+ </div>
+</section>
+
+<!-- YES PAGE -->
+<section class="screen hidden" id="yesPage">
+
+ <video class="kitty-video" autoplay muted loop playsinline>
+  <source src="cute_kitten_clip.mp4" type="video/mp4">
+ </video>
+
+ <div class="card">
+  <div class="heart">♥</div>
+  <h2>YAYYYYY! 🥹💕</h2>
+  <p>
+   You said YES!
+   <br><br>
+   I'm so happy!
+   <br>
+   It's a date then! 💗
+   <br><br>
+   Can't wait to make beautiful
+   memories with you.
+  </p>
+  <h2>See you soon! 🌷</h2>
+ </div>
+</section>
+
+<script>
+
+function show(id){
+ document.querySelectorAll('.screen').forEach(s=>{
+  s.classList.add('hidden');
+ });
+ document.getElementById(id).classList.remove('hidden');
+}
+
+function sayYes(){
+ show('yesPage');
+ hearts();
+}
+
+function sayNo(){
+ document.getElementById('reply').innerHTML=
+ "Aww... no worries! 💗";
+}
+
+function hearts(){
+ for(let i=0;i<35;i++){
+  setTimeout(()=>{
+   let h=document.createElement('div');
+   h.className='float';
+   h.innerHTML=['💗','💕','💖','🌸'][Math.floor(Math.random()*4)];
+   h.style.left=Math.random()*100+'vw';
+   h.style.fontSize='25px';
+   document.body.appendChild(h);
+   setTimeout(()=>h.remove(),5000);
+  },i*120);
+ }
+}
+
+</script>
+</body>
+</html>
